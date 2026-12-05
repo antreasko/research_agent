@@ -29,6 +29,7 @@ src/research_agent/
   observability/         # Langfuse tracing
 configs/profiles/        # Domain profiles: pharma (default) and general
 app.py                   # Streamlit UI
+Dockerfile               # Container image for the agent and Streamlit UI
 evals/                   # Benchmark: dataset, baseline, checks, LLM judge, reports
 evals/results/           # Saved eval results (JSON)
 tests/                   # Offline test suite (Tavily and Claude mocked)
@@ -133,6 +134,13 @@ make ui
 ```
 
 This opens a Streamlit app in your browser. Choose a profile, source policy and limits in the sidebar, ask a question, and watch the progress live. You can expand each reference to see the passage that was used.
+
+Or run the UI in Docker (loads `.env` at runtime and serves on `http://localhost:8501`):
+
+```bash
+make docker-build
+make docker-ui
+```
 
 ## Run the evals
 

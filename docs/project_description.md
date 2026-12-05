@@ -24,7 +24,7 @@ For the LLMs, I used Anthropic models because I had direct access to them. I cre
 
 The following sections give a brief walkthrough of the key design choices, approaches and integrations in this codebase.
 
-I spent time refining the searches and pulling accurate information from them. I didn't think it made sense to go too deep for this assignment, so I've added a section at the end on how to improve it further, as there is a lot of room for improvment.
+I spent time refining the searches and pulling accurate information from them. I didn't think it made sense to go too deep for this assignment, so I've added a section at the end on how to improve it further, as there is a lot of room for improvement.
 
 I created two profiles, which can be switched from the CLI (`--profile pharma` or `--profile general`):
 - **`pharma`** (the default), for clinical and drug research. It trusts FDA, EMA, PubMed, PMC, ClinicalTrials.gov, NEJM, The Lancet and other medical journals, and blocks social media and forums (Reddit, Facebook, X, Medium and others). It also defines how evidence is graded. For example, a claim is only *established* if at least one source is the original paper, a trial registry record or a regulator's document, news alone is never enough.
@@ -68,7 +68,7 @@ Every run has limits on search rounds (2), Tavily credits (8) and time (5 minute
 
 ### Choosing the limits
 
-I picked the default limits to balance answer quality against cost and waiting time. They can all be changed in `.env`, and the main ones from the CLI and the UI. The reason is multiple itterations will be required to find balance between cost and accuracy, and we shouldnt be relying on default settings, playing around with these settings is essential to understand retrieval and answer quality.
+I picked the default limits to balance answer quality against cost and waiting time. They can all be changed in `.env`, and the main ones from the CLI and the UI. The reason is multiple iterations will be required to find balance between cost and accuracy, and we shouldn't be relying on default settings, playing around with these settings is essential to understand retrieval and answer quality.
 
 | Setting | Default | Why |
 |---|---|---|
@@ -142,7 +142,7 @@ Here's how the agent handles each of these now.
 After the first round, Claude checks the evidence against the question. If something is missing, for example "no Phase III results" or "no recent FDA decision", it suggests 1–2 short, focused searches. The agent runs them, merges the new results with the old ones and ranks everything again. This happens only once by default, and only while credits and time remain.
 
 **Checking the answer**
-1. **Only real sources can be cited.** The model may cite only S1–S8 any other ID or web address is removed.
+1. **Only real sources can be cited.** The model may cite only S1–S8. Any other ID or web address is removed.
 2. **Quotes are checked.** Each claim comes with a short quote from its source, and code checks that the quote really appears in that source's text. Small wording differences are allowed (punctuation, spacing, a slightly shortened phrase).
 3. **Numbers must match exactly.** In research, the numbers *are* the claim, so "close enough" isn't good enough. Every number in the quote must appear in the source, and every number in the claim must appear in its quote or source. Harmless formatting differences still match (`5·8` = `5.8`, `1,234` = `1234`), and digits that are part of a name, like HER2 or KRYSTAL-12, are ignored.
 4. **A clear label on every claim:**
@@ -179,6 +179,17 @@ Each question runs 3 times, to see how much the answers change from run to run.
 
 The agent is more accurate and its claims can be checked, but it costs about 4 times more and takes about 4 times longer. The judge is also Claude, so I treat its scores as a guide rather than proof.
 
+**Before vs. after source ranking and quote checks (same 5 questions):**
+
+| | Before (1 round) | After (2 rounds + curation) |
+|---|---|---|
+| Factual accuracy | 0.92 | **0.94** |
+| Faithfulness | 0.99 | **1.00** |
+| Trusted sources | 64% | **75%** |
+| Quote-verified claims | not checked | **95%** (0 unsupported) |
+| Duplicate works / leaked S# IDs | not checked | **0 / 0** |
+| Time / Tavily credits | 20.4 s / 2.0 | 25.4 s / 3.5 |
+
 ### How I refined the evals
 
 The evals changed as I learned what to look for:
@@ -212,7 +223,7 @@ A simple Streamlit app (`make ui`) shows the same agent in the browser. You pick
 ## Known limits
 
 - Answers are only as good as what Tavily finds within the limits.
-- The quote check confirms that the words and numbers exist in the source. It doesn't fully prove that the source supports the claim's meaning (for example, a correct number attached to the wrong treatment group) the LLM judge measures that in the evals.
+- The quote check confirms that the words and numbers exist in the source. It doesn't fully prove that the source supports the claim's meaning (for example, a correct number attached to the wrong treatment group). The LLM judge measures that in the evals.
 - Numbers written in words ("two-thirds") or recomputed by the model aren't compared.
 - Two different articles that mention the same trial ID can occasionally be merged as one source.
 - The test set is small (10 questions), and the judge is also Claude.
