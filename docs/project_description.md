@@ -1,5 +1,5 @@
 # Scientific Research Agent
-#### About 15 minute read
+
 ## The concept
 
 For this assignment, I decided to build an agent that helps researchers find clinical trial evidence. It uses Tavily's web search to pull information from trusted sources such as ClinicalTrials.gov, PubMed and the FDA (including openFDA documents). The user asks a question like *"What are the latest Phase II and Phase III trials for lung cancer?"*. The agent searches the web with Tavily, keeps the best sources and writes a short answer, where every claim links to a source it actually found.

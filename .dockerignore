@@ -1,0 +1,22 @@
+# Local secrets and virtualenvs (never bake into image)
+.env
+.env.*
+.venv/
+
+# Python / tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Repo metadata, tests, evals, and docs not needed at runtime
+.git/
+.gitignore
+tests/
+evals/
+docs/
+description/
+starter_agent.py
+*.md
+.DS_Store

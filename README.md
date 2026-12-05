@@ -8,7 +8,7 @@ The `docs/` folder holds:
 
 | Document | What it's for |
 |---|---|
-| [`docs/project_description.md`](docs/project_description.md) | **Start here.** The concept, how the agent works, how Tavily is used, how results are kept accurate, the evals, known limits, and how to improve and scale it. A 5-minute read. |
+| [`docs/project_description.md`](docs/project_description.md) | **Start here.** The concept, how the agent works, how Tavily is used, how results are kept accurate, the evals, known limits, and how to improve and scale it. A 10-15 minute read. |
 | [`docs/building_research_agent.md`](docs/building_research_agent.md) | The record of how this was built: my main coding-agent chat thread, exported from Cursor. |
 | [`docs/UI_snippet.pdf`](docs/UI_snippet.pdf) | Screenshots of the UI answering a real question. |
 
@@ -202,6 +202,8 @@ make check    # lint + tests
 | `make run-evidence` | Run and show the ranked source table |
 | `make run-json` | Run with JSON output |
 | `make ui` | Start the Streamlit UI |
+| `make docker-build` | Build the Docker image (agent + Streamlit UI) |
+| `make docker-ui` | Run the Streamlit UI container on `http://localhost:8501` using `.env` |
 | `make eval` | Full benchmark vs baseline (`EVAL_ARGS="..."`) |
 | `make eval-quick` | Benchmark on the first 2 questions |
 | `make eval-variance` | 3 runs per question, code checks only |

@@ -1,9 +1,10 @@
-.PHONY: help install run run-evidence run-json ui eval eval-quick eval-variance test lint format check
+.PHONY: help install run run-evidence run-json ui docker-build docker-ui eval eval-quick eval-variance test lint format check
 
 DEFAULT_QUESTION := What are the latest Phase II and Phase III clinical trials for non-small cell lung cancer?
 Q ?= $(DEFAULT_QUESTION)
 PROFILE ?= pharma
 EVAL_ARGS ?=
+IMAGE_NAME ?= scientific-research-agent
 
 help: ## Show available commands
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
@@ -22,6 +23,12 @@ run-json: ## Run and emit structured JSON output
 
 ui: ## Launch the minimal Streamlit UI
 	uv run --extra ui --extra observability streamlit run app.py
+
+docker-build: ## Build the Docker image containing the agent and Streamlit UI
+	docker build -t $(IMAGE_NAME) .
+
+docker-ui: ## Run the Streamlit UI container on http://localhost:8501 (loads .env)
+	docker run --rm -p 8501:8501 --env-file .env $(IMAGE_NAME)
 
 eval: ## Run DeepEval + deterministic benchmark comparing adaptive agent vs baseline (override with EVAL_ARGS="--limit 2")
 	uv run --extra eval --extra observability python -m evals.run_eval $(EVAL_ARGS)
