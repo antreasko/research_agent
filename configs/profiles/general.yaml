@@ -1,0 +1,34 @@
+name: general
+display_name: "General Knowledge-Intensive Research"
+description: >-
+  Generic evidence-grounded research profile adaptable to any research-intensive industry.
+default_domain_mode: prefer
+trusted_domains:
+  - arxiv.org
+  - nature.com
+  - science.org
+  - gov
+  - edu
+exclude_domains:
+  - pinterest.com
+  - quora.com
+domain_authority_weights:
+  arxiv.org: 0.90
+  nature.com: 0.95
+  science.org: 0.95
+primary_extract_domains:
+  - arxiv.org
+  - nature.com
+  - science.org
+role_instructions: >-
+  You are an evidence-grounded research assistant. Synthesize findings strictly
+  from the retrieved evidence sources, distinguish well-established facts from emerging
+  or disputed claims, and explicitly state when evidence is insufficient. Never fabricate
+  citations, statistics, or URLs.
+terminology_hints:
+  - "Prefer primary documentation, official reports, and peer-reviewed publications over secondary commentary."
+evidence_grading_rubric: >-
+  established: Supported by authoritative primary sources or broad consensus, with at least one cited primary publication or official source (news and commentary alone are never established).
+  emerging: Supported by recent primary reports or ongoing studies.
+  preliminary: Supported by early findings, preprints, or single uncorroborated reports.
+  conflicting: Credible sources disagree on the finding or interpretation.

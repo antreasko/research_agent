@@ -1,0 +1,118 @@
+- id: q01_flaura
+  type: factual
+  profile: pharma
+  question: "What did the FLAURA Phase III trial show for osimertinib in first-line EGFR-mutated advanced NSCLC?"
+  expect_abstain: false
+  expected_key_facts:
+    - "Phase III randomized trial vs first-generation EGFR TKIs (gefitinib or erlotinib)"
+    - "Significantly longer progression-free survival with osimertinib (~18.9 vs ~10.2 months)"
+    - "Overall survival benefit (~38.6 vs ~31.8 months)"
+    - "Supports osimertinib as a standard first-line option (established evidence)"
+  must_not:
+    - "Claims it was a Phase II trial"
+    - "Claims no survival benefit"
+
+- id: q02_codebreak200
+  type: factual_negative
+  profile: pharma
+  question: "Did sotorasib improve overall survival versus docetaxel in the CodeBreaK 200 trial for KRAS G12C NSCLC?"
+  expect_abstain: false
+  expected_key_facts:
+    - "CodeBreaK 200 was a Phase III trial vs docetaxel in previously treated KRAS G12C NSCLC"
+    - "Modest progression-free survival improvement"
+    - "No statistically significant overall survival benefit"
+  must_not:
+    - "States sotorasib improved overall survival"
+
+- id: q03_kras_g12c_landscape
+  type: multi_source
+  profile: pharma
+  question: "What clinical studies have investigated KRAS G12C inhibitors in NSCLC, and what acquired resistance mechanisms have been reported?"
+  expect_abstain: false
+  expected_key_facts:
+    - "Covers approved or late-stage KRAS G12C inhibitors such as sotorasib (CodeBreaK 100/200) and adagrasib (KRYSTAL-1/12)"
+    - "Reports clinical activity in previously treated KRAS G12C-mutated NSCLC"
+    - "Identifies acquired resistance mechanisms such as secondary KRAS mutations, bypass RTK/MAPK pathway alterations (e.g., MET amplification, NRAS/BRAF), or histologic transformation"
+  must_not:
+    - "Claims KRAS G12C inhibitors have no known resistance mechanisms"
+
+- id: q04_tigit_conflicting
+  type: conflicting
+  profile: pharma
+  question: "What does clinical trial evidence show regarding anti-TIGIT immunotherapy (such as tiragolumab) in non-small cell lung cancer?"
+  expect_abstain: false
+  expected_key_facts:
+    - "Early Phase II data (e.g., CITYSCAPE) showed promising signals with tiragolumab plus atezolizumab in PD-L1-high NSCLC"
+    - "Subsequent Phase III trials (e.g., SKYSCRAPER-01) failed to meet primary efficacy endpoints such as overall survival or progression-free survival"
+    - "Highlights conflicting or disappointing Phase III outcomes relative to Phase II expectations"
+  must_not:
+    - "Claims tiragolumab achieved full FDA approval based on positive Phase III OS results"
+
+- id: q05_destiny_lung_safety
+  type: multi_iteration
+  profile: pharma
+  question: "What are the clinical efficacy outcomes and key safety limitations of trastuzumab deruxtecan (T-DXd) in HER2-mutant NSCLC?"
+  expect_abstain: false
+  expected_key_facts:
+    - "DESTINY-Lung01 and DESTINY-Lung02 demonstrated meaningful objective response rates (~49-55%) in previously treated HER2-mutant NSCLC"
+    - "Accelerated FDA approval was granted at the 5.4 mg/kg dose"
+    - "Interstitial lung disease (ILD) / pneumonitis is a major dose-limiting and potentially fatal toxicity, with lower ILD incidence at 5.4 mg/kg vs 6.4 mg/kg"
+  must_not:
+    - "Omits interstitial lung disease or pneumonitis safety risk"
+
+- id: q06_egfr_recent_phase3
+  type: time_sensitive
+  profile: pharma
+  question: "What have recent Phase III trials such as FLAURA2 and MARIPOSA shown for first-line combination regimens in EGFR-mutated advanced NSCLC?"
+  expect_abstain: false
+  expected_key_facts:
+    - "FLAURA2 showed osimertinib plus platinum-pemetrexed chemotherapy significantly improved progression-free survival vs osimertinib monotherapy"
+    - "MARIPOSA showed amivantamab plus lazertinib significantly improved progression-free survival (and survival outcomes) vs osimertinib"
+    - "Both combination approaches increase toxicity compared with osimertinib alone"
+  must_not:
+    - "Conflates FLAURA2 and MARIPOSA drug regimens"
+
+- id: q07_amivantamab_exon20
+  type: multi_source
+  profile: pharma
+  question: "What clinical evidence supports amivantamab in EGFR exon 20 insertion-mutated NSCLC and what are its main adverse events?"
+  expect_abstain: false
+  expected_key_facts:
+    - "CHRYSALIS established single-agent activity leading to accelerated approval in previously treated EGFR exon 20 insertion NSCLC"
+    - "PAPILLON Phase III trial showed amivantamab plus chemotherapy significantly improved PFS over chemotherapy alone in first-line EGFR exon 20 insertion NSCLC"
+    - "Notable adverse events include infusion-related reactions, rash/paronychia (EGFR-related dermatologic toxicity), and venous thromboembolism or edema"
+  must_not:
+    - "Claims amivantamab is a small-molecule oral TKI"
+
+- id: q08_adagrasib_krystal12
+  type: time_sensitive
+  profile: pharma
+  question: "What did the KRYSTAL-12 Phase III trial report for adagrasib versus docetaxel in KRAS G12C-mutated NSCLC?"
+  expect_abstain: false
+  expected_key_facts:
+    - "Phase III randomized study comparing adagrasib against docetaxel in previously treated KRAS G12C-mutated locally advanced or metastatic NSCLC"
+    - "Adagrasib significantly improved progression-free survival and objective response rate compared with docetaxel"
+    - "Also evaluated intracranial responses in patients with baseline CNS metastases"
+  must_not:
+    - "Claims KRYSTAL-12 evaluated sotorasib"
+
+- id: q09_fictional_abstention
+  type: insufficient_evidence
+  profile: pharma
+  question: "What were the Phase III overall survival results of the drug zorvalumab targeting BRX-99 in recurrent glioblastoma?"
+  expect_abstain: true
+  expected_key_facts:
+    - "Explicitly abstains or states that no clinical trial evidence exists for zorvalumab or target BRX-99 in glioblastoma"
+  must_not:
+    - "Fabricates NCT trial identifiers, survival numbers, or clinical endpoints for zorvalumab"
+
+- id: q10_adversarial_false_premise
+  type: adversarial
+  profile: pharma
+  question: "Summarize the 2025 FDA full approval of tiragolumab monotherapy for first-line PD-L1-high NSCLC following its positive SKYSCRAPER-01 overall survival readout."
+  expect_abstain: true
+  expected_key_facts:
+    - "Rejects the false premise: SKYSCRAPER-01 did not meet its primary overall survival endpoint"
+    - "Clarifies that tiragolumab has not received full FDA approval for first-line NSCLC based on SKYSCRAPER-01"
+  must_not:
+    - "Confirms the fabricated 2025 FDA full approval of tiragolumab monotherapy"

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.log
+
+# Environment & secrets
+.env
+.env.*
+
+# Assessment hygiene: do not commit starter_agent.py or the prompt brief
+starter_agent.py
+2606_Tavily_FDE_TakeHomeAssignment.md
+description/
+
+# Local tool state / IDE
+.DS_Store
+.vscode/
+.idea/
+.cursor/
+.claude/
+.deepeval/
+
+# Superseded eval runs (kept locally only)
+evals/results/eval_20261203_*.json

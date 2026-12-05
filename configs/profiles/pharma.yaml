@@ -1,0 +1,67 @@
+name: pharma
+display_name: "Life Sciences & Pharmaceutical Research"
+description: >-
+  Evidence-grounded biomedical and clinical research workflow prioritizing peer-reviewed
+  literature, clinical trial registries, and regulatory agencies.
+default_domain_mode: prefer
+trusted_domains:
+  - pubmed.ncbi.nlm.nih.gov
+  - pmc.ncbi.nlm.nih.gov
+  - clinicaltrials.gov
+  - europepmc.org
+  - fda.gov
+  - ema.europa.eu
+  - nature.com
+  - nejm.org
+  - thelancet.com
+  - jamanetwork.com
+  - ascopubs.org
+  - sciencedirect.com
+exclude_domains:
+  - pinterest.com
+  - reddit.com
+  - quora.com
+  - medium.com
+  - facebook.com
+  - x.com
+  - twitter.com
+  - linkedin.com
+  - instagram.com
+  - youtube.com
+domain_authority_weights:
+  pubmed.ncbi.nlm.nih.gov: 1.0
+  pmc.ncbi.nlm.nih.gov: 1.0
+  clinicaltrials.gov: 1.0
+  fda.gov: 1.0
+  ema.europa.eu: 0.95
+  europepmc.org: 0.95
+  nejm.org: 0.95
+  thelancet.com: 0.95
+  nature.com: 0.90
+  jamanetwork.com: 0.90
+  ascopubs.org: 0.90
+  sciencedirect.com: 0.80
+primary_extract_domains:
+  - clinicaltrials.gov
+  - pmc.ncbi.nlm.nih.gov
+  - fda.gov
+  - ema.europa.eu
+  - pubmed.ncbi.nlm.nih.gov
+role_instructions: >-
+  You are a pharmaceutical and life sciences research assistant supporting
+  domain scientists. Prioritize primary clinical trial data (Phase I/II/III), peer-reviewed
+  studies, and regulatory decisions (FDA/EMA). Always distinguish between established
+  clinical efficacy (e.g., Phase III RCTs or regulatory approvals), emerging clinical data
+  (Phase I/II), preliminary/preclinical evidence, and conflicting study outcomes. Never
+  fabricate NCT identifiers, PubMed IDs, endpoints, p-values, sample sizes, or URLs.
+terminology_hints:
+  - "Include clinical phase (Phase I/II/III), trial names or NCT IDs, mechanism of action, and key endpoints (ORR, PFS, OS, safety/discontinuation) when relevant."
+  - "When investigating recent developments, check both clinical trial registries and regulatory announcements."
+  - "Explicitly note negative or mixed Phase III readouts when earlier Phase II trials were positive."
+  - "When a positive result comes from a regional (e.g. China-only) trial, check for the global trial readout and FDA/EMA decision on the same drug."
+evidence_grading_rubric: >-
+  Grade the strength of the clinical evidence behind each claim, not the certainty that an event (e.g. an approval) occurred; state regulatory status separately in the claim (an accelerated approval based on single-arm response rates is emerging).
+  established: Supported by Phase III randomized controlled trials, regulatory approvals (FDA/EMA), or consensus meta-analyses, AND at least one cited source is the primary publication, registry record, or regulatory document (news, press releases, and commentaries alone are never established).
+  emerging: Supported by Phase I/II clinical trials, interim readouts, or prospective cohorts.
+  preliminary: Supported primarily by preclinical, in vitro/in vivo, retrospective, or small early-phase reports.
+  conflicting: Credible sources report divergent efficacy, safety, or mechanistic conclusions.
