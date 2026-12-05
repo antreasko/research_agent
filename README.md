@@ -9,7 +9,7 @@ The `docs/` folder holds:
 | Document | What it's for |
 |---|---|
 | [`docs/project_description.md`](docs/project_description.md) | **Start here.** The concept, how the agent works, how Tavily is used, how results are kept accurate, the evals, known limits, and how to improve and scale it. A 10-15 minute read. |
-| [`docs/building_research_agent.md`](docs/building_research_agent.md) | The record of how this was built: my main coding-agent chat thread, exported from Cursor. |
+| [`docs/cursor_chat_logs.md`](docs/cursor_chat_logs.md) | The record of how this was built: my main coding-agent chat thread, exported from Cursor. |
 | [`docs/UI_snippet.pdf`](docs/UI_snippet.pdf) | Screenshots of the UI answering a real question. |
 
 [`AGENTS.md`](AGENTS.md) in the root holds the coding standards that I and the coding agents followed.
